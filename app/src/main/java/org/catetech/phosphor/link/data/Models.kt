@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 
-/** The shapes docs/LINK-API.md describes. Unknown fields are ignored, so a newer
+/** The shapes Phosphor's docs/LINK-API.md describes. Unknown fields are ignored, so a newer
  *  Phosphor never breaks this app. */
 val json = Json { ignoreUnknownKeys = true; explicitNulls = false; coerceInputValues = true }
 

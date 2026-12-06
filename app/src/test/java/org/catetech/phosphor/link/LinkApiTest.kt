@@ -21,7 +21,7 @@ import java.net.ServerSocket
 import kotlin.concurrent.thread
 
 /** The client against a stand-in for Phosphor's Link server (a few lines of socket server below):
- *  the shapes are the ones docs/LINK-API.md documents and tests/test_link_chats.py checks
+ *  the shapes are the ones Phosphor's docs/LINK-API.md documents and its tests/test_link_chats.py checks
  *  on the Python side. */
 class LinkApiTest {
     private lateinit var server: ServerSocket

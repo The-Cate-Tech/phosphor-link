@@ -5,7 +5,7 @@ You may use, study, share and change it under the terms of the GNU General Publi
 version 3 or any later version (COPYING.txt). It comes with no warranty.
 
 The source of this app, exactly as built, is at
-https://github.com/The-Cate-Tech/phosphor under the tag of its version (android/), and
+https://github.com/The-Cate-Tech/phosphor-link under the tag of its version, and
 GitHub's build log for that tag shows how this APK was made from it.
 
 "Phosphor" and the CRT icon are names and marks of Cate-Tech (TRADEMARKS.md in the source).

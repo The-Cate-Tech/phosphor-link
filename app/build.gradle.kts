@@ -7,10 +7,12 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
+    // the README's screenshots, drawn from the real screens on a computer (Screenshots.kt)
+    id("app.cash.paparazzi")
 }
 
-// The release key, when there is one: from android/keystore.properties on your own
-// computer, or from the release build's secrets on GitHub (see android/README.md).
+// The release key, when there is one: from keystore.properties on your own computer,
+// or from the release build's secrets on GitHub (README.md, Signing).
 // Without it, `assembleRelease` makes an unsigned APK and `assembleDebug` a debug one.
 val signing = Properties().apply {
     val f = rootProject.file("keystore.properties")
@@ -29,8 +31,8 @@ android {
         applicationId = "org.catetech.phosphor.link"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1805
-        versionName = "0.18.5"
+        versionCode = 1806  // only ever goes up: Android refuses an update with a lower one (docs/DECISIONS.md)
+        versionName = "0.18.6"
     }
 
     signingConfigs {

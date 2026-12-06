@@ -16,7 +16,7 @@ import java.net.URL
 
 class LinkException(val code: Int, message: String) : IOException(message)
 
-/** The computer's side of the app (docs/LINK-API.md), over plain HTTP inside the tailnet:
+/** The computer's side of the app (Phosphor's docs/LINK-API.md: https://github.com/The-Cate-Tech/phosphor/blob/main/docs/LINK-API.md), over plain HTTP inside the tailnet:
  *  WireGuard encrypts every packet. Blocking calls: use them from Dispatchers.IO.
  *  Tries the address first, then the computer's Tailscale name, and remembers which one
  *  answered, so a new tailnet address doesn't break the pairing. */

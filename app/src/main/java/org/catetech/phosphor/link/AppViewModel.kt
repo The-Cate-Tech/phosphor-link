@@ -54,17 +54,24 @@ data class UiState(
     val offlineWhy: String? = null,   // why the last status check failed (shown quietly)
 )
 
-class AppViewModel(app: Application) : AndroidViewModel(app) {
-    private val store = TokenStore(app)
-    private val _state = MutableStateFlow(UiState(pairing = store.load()))
+class AppViewModel(app: Application, preview: UiState?) : AndroidViewModel(app) {
+    /** The app's own: Android makes it with the Application alone. */
+    constructor(app: Application) : this(app, null)
+
+    // preview: the screens drawn with sample state, for the README's screenshots
+    // (src/test/.../Screenshots.kt). Nothing on the phone is touched and nothing polls.
+    private val store: TokenStore? = if (preview == null) TokenStore(app) else null
+    private val _state = MutableStateFlow(preview ?: UiState(pairing = store?.load()))
     val state: StateFlow<UiState> = _state
-    private var api: LinkApi? = _state.value.pairing?.let { LinkApi(it) }
+    private var api: LinkApi? = if (preview == null) _state.value.pairing?.let { LinkApi(it) } else null
     private var poller: Job? = null
     private val pictures = HashMap<String, Bitmap>()
 
     init {
-        _state.update { it.copy(lastCrash = CrashLog.take(getApplication())) }
-        if (api != null) start()
+        if (preview == null) {
+            _state.update { it.copy(lastCrash = CrashLog.take(getApplication())) }
+            if (api != null) start()
+        }
     }
 
     fun dismissCrash() = _state.update { it.copy(lastCrash = null) }
@@ -91,7 +98,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val p = try { Pairing.parse(code) } catch (e: IllegalArgumentException) {
             return e.message
         }
-        store.save(p)
+        store?.save(p)
         api = LinkApi(p)
         _state.update { UiState(pairing = p) }
         start()
@@ -107,7 +114,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 catch (e: Exception) { Result.failure(e) }
             }
             result.onSuccess { p ->
-                store.save(p)
+                store?.save(p)
                 api = LinkApi(p)
                 _state.update { UiState(pairing = p) }
                 start()
@@ -118,7 +125,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun unpair() {
         poller?.cancel()
-        store.forget()
+        store?.forget()
         api = null
         pictures.clear()
         _state.value = UiState()
