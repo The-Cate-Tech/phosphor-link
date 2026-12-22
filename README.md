@@ -177,6 +177,11 @@ keyPassword=...
 
 then `./gradlew assembleRelease`.
 
+## Docs
+
+[Decisions](docs/DECISIONS.md) · [Licensing](docs/LICENSING.md) · [Testing](docs/TESTING.md) ·
+[Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
+
 ## History
 
 Until 0.18.5 the app lived in Phosphor's repository, as `android/`. It moved here with its
